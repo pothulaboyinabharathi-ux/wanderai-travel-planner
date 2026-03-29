@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WanderAI – Smart Travel Planner</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+  <h1>✨ WanderAI – Smart Travel Planner</h1>
+  <p class="subtitle">Plan your dream trip with AI ✈</p>
+
+  <input type="text" id="place" placeholder="Enter destination (Goa, Paris...)">
+  <input type="number" id="days" placeholder="Number of days">
+
+  <button onclick="generatePlan()">✨ Generate Plan</button>
+
+  <div id="loader"></div>
+  <div id="result"></div>
+
+</div>
+
+<script>
+function generatePlan() {
+  let place = document.getElementById("place").value;
+  let days = document.getElementById("days").value;
+  let result = document.getElementById("result");
+  let loader = document.getElementById("loader");
+
+  if(place === "" || days === "") {
+    alert("Please enter all details");
+    return;
+  }
+
+  result.innerHTML = "";
+  loader.style.display = "block";
+
+  setTimeout(() => {
+    loader.style.display = "none";
+
+    // 🔥 DIFFERENT FIXED IMAGES (NO REPEAT)
+    let images = [
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d", // city
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470", // mountains
+      "https://images.unsplash.com/photo-1526772662000-3f88f10405ff", // culture
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836"  // food
+    ];
+
+    let imagesHTML = "<div class='gallery'>";
+    for (let i = 0; i < images.length; i++) {
+      imagesHTML += `<img src="${images[i]}">`;
+    }
+    imagesHTML += "</div>";
+
+    let plan = `
+      <h2>🌍 ${place} Travel Plan</h2>
+
+      <div class="section">
+        <h3>📸 Top Views</h3>
+        ${imagesHTML}
+      </div>
+
+      <div class="section">
+        <h3>📅 Day-wise Itinerary</h3>
+    `;
+
+    for (let i = 1; i <= days; i++) {
+      plan += `<p>📍 <b>Day ${i}:</b> Explore attractions, enjoy food & relax</p>`;
+    }
+
+    plan += `</div>
+
+      <div class="section">
+        <h3>💡 Travel Tips</h3>
+        <ul>
+          <li>Carry essentials & ID proof</li>
+          <li>Try local food</li>
+          <li>Plan budget wisely</li>
+        </ul>
+      </div>
+    `;
+
+    result.innerHTML = plan;
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
